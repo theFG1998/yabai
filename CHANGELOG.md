@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 ### Changed
+- On macOS 27, `space --focus` and rules with `space=^...` now select the destination in Mission Control and verify the active space.
+- On macOS 27, `space --create` uses the Mission Control accessibility button on the requested display and checks that a desktop was added.
 - With SIP enabled, triggering `space --focus` in quick succession could result in black desktop for several seconds [#2823](https://github.com/asmvik/yabai/issues/2823)
 - Fixed minor leak when using scratchpad assignment through window rules.
 - Fixed some missing calls to CFRelease causing minor leaks under specific conditions.

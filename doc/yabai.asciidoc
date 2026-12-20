@@ -294,7 +294,9 @@ COMMAND
 ^^^^^^^
 
 *--focus* '<SPACE_SEL>'::
-    Focus the given space.
+    Focus the given space. +
+    On macOS 27, this briefly opens Mission Control. The command fails if
+    the target display does not switch to the requested space.
 
 *--switch* '<SPACE_SEL>'::
     The selected space will always be the currently focused space. +
@@ -306,7 +308,9 @@ COMMAND
 *--create*  ['<DISPLAY_SEL>']::
     Create a new space on the given display. +
     If none specified, use the display of the active space instead. +
-    System Integrity Protection must be partially disabled.
+    On macOS 27, this briefly opens Mission Control and uses Accessibility.
+    The command fails unless a new desktop appears on the target display. +
+    Earlier versions of macOS require the scripting-addition.
 
 *--destroy* ['<SPACE_SEL>']::
     Remove the given space. +

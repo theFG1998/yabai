@@ -420,6 +420,9 @@ yabai \-m space [\fI<SPACE_SEL>\fP] \fI<COMMAND>\fP
 \fB\-\-focus\fP \fI<SPACE_SEL>\fP
 .RS 4
 Focus the given space.
+.br
+On macOS 27, this briefly opens Mission Control. The command fails if
+the target display does not switch to the requested space.
 .RE
 .sp
 \fB\-\-switch\fP \fI<SPACE_SEL>\fP
@@ -441,7 +444,10 @@ Create a new space on the given display.
 .br
 If none specified, use the display of the active space instead.
 .br
-System Integrity Protection must be partially disabled.
+On macOS 27, this briefly opens Mission Control and uses Accessibility.
+The command fails unless a new desktop appears on the target display.
+.br
+Earlier versions of macOS require the scripting\-addition.
 .RE
 .sp
 \fB\-\-destroy\fP [\fI<SPACE_SEL>\fP]

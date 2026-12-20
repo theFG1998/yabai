@@ -1001,7 +1001,14 @@ enum space_op_error space_manager_focus_space(uint64_t sid)
     bool is_animating = display_manager_display_is_animating(new_did);
     if (is_animating) return SPACE_OP_ERROR_DISPLAY_IS_ANIMATING;
 
-    if (scripting_addition_focus_space(sid)) {
+    if (workspace_is_macos_goldengate()) {
+        if (!new_did) return SPACE_OP_ERROR_FOCUS_FAILED;
+        if (display_space_id(new_did) != sid) {
+            enum space_op_error result = mission_control_select_space(new_did, sid);
+            if (result != SPACE_OP_ERROR_SUCCESS) return result;
+        }
+        if (focus_display) display_manager_focus_display(new_did, sid);
+    } else if (scripting_addition_focus_space(sid)) {
         if (focus_display) {
             display_manager_focus_display(new_did, sid);
         }
@@ -1069,9 +1076,12 @@ enum space_op_error space_manager_add_space(uint64_t sid)
     if (is_in_mc) return SPACE_OP_ERROR_IN_MISSION_CONTROL;
     if (!sid)     return SPACE_OP_ERROR_MISSING_SRC;
 
-    bool is_animating = display_manager_display_is_animating(space_display_id(sid));
+    uint32_t did = space_display_id(sid);
+    if (!did) return SPACE_OP_ERROR_MISSING_SRC;
+    bool is_animating = display_manager_display_is_animating(did);
     if (is_animating) return SPACE_OP_ERROR_DISPLAY_IS_ANIMATING;
 
+    if (workspace_is_macos_goldengate()) return mission_control_select_space(did, 0);
     return scripting_addition_create_space(sid) ? SPACE_OP_ERROR_SUCCESS : SPACE_OP_ERROR_SCRIPTING_ADDITION;
 }
 
